@@ -29,7 +29,6 @@
 		3B1F3A95A06E9DAA238C7786 /* AIChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EF92C4C8E89E101E410AD08 /* AIChatView.swift */; };
 		3DD374B9D3495F0B3F689EA8 /* CalendarRemindersPermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FEE3B9DE303144A628B81F3 /* CalendarRemindersPermissionsView.swift */; };
 		3F212939628C45ACC728641C /* AppleHealthTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCCAB383EE86840B0633787F /* AppleHealthTabView.swift */; };
-		40D93A43AB689FB8977B4843 /* SwiftLlama in Frameworks */ = {isa = PBXBuildFile; productRef = 2A5F7F797617BF85B4D4AB0D /* SwiftLlama */; };
 		4669B1EB6F6F5EFCDB7E3D0E /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE96D94A4F608A5FF20AD831 /* DesignSystem.swift */; };
 		48709E06B6B14BDFD8DC8C91 /* GeminiService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C25A45732EB4CF9D110DCF /* GeminiService.swift */; };
 		4CF05F9222867310DCA3C375 /* HealthTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F7CB5D376D4D2D22D4258CD /* HealthTabView.swift */; };
@@ -65,6 +64,7 @@
 		B9BFB0E8D7A3A8BCC8F5543A /* ModelManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 831F88434C188B1B9754B807 /* ModelManagementView.swift */; };
 		BA211C26D535B36BFEF589AD /* PermissionsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79079F8F69BA9C308404DD8 /* PermissionsService.swift */; };
 		BB123B112FB635FC00F9E01F /* gemma-2-2b-it-Q4_K_M.gguf in Resources */ = {isa = PBXBuildFile; fileRef = BB123B102FB635F700F9E01F /* gemma-2-2b-it-Q4_K_M.gguf */; };
+		BB6E256C2FB8D09D009A2E94 /* qwen3.5-peptide-f16.gguf in Resources */ = {isa = PBXBuildFile; fileRef = BB6E256B2FB8D09D009A2E94 /* qwen3.5-peptide-f16.gguf */; };
 		BC2222222222222222222222 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1111111111111111111111 /* BarcodeScannerView.swift */; };
 		BM2222222222222222222222 /* BodyMeasurementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BM1111111111111111111111 /* BodyMeasurementsView.swift */; };
 		C0B334037C70EC6882BBF7BD /* ChipGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05668792D454BD2E650C0CA /* ChipGroup.swift */; };
@@ -77,6 +77,7 @@
 		C97346404B4FDA64FA4FF783 /* HealthPermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC9B89366B3C1E691EA570A7 /* HealthPermissionsView.swift */; };
 		C9C2554DDA341D5E1C5DBA08 /* HealthContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D56262BA86337B04C186E507 /* HealthContainerView.swift */; };
 		CE11E012B34074DC579C4848 /* WeeklyCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F27212AEC5264B54C6B42FDC /* WeeklyCalendarView.swift */; };
+		CE4841DA53EF97F52BF08EA6 /* SwiftLlama in Frameworks */ = {isa = PBXBuildFile; productRef = B8D97AA78AC2D3608989389C /* SwiftLlama */; };
 		D0F25A0912D263E026A3312C /* LiveActivityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 895B3B33D5EFE355327F9D0A /* LiveActivityService.swift */; };
 		D2E3F4A5B6C7D8E9F0A1B2C3 /* UserMealPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F4A5B6C7D8E9F0A1B2 /* UserMealPreferences.swift */; };
 		D373B7E1391F078784FAB41C /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37FC34BF68146E77D29FE9B1 /* ImagePicker.swift */; };
@@ -189,6 +190,7 @@
 		B7678CD4482FC52BAF2B001C /* FoodLoggingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodLoggingSheet.swift; sourceTree = "<group>"; };
 		BB123B102FB635F700F9E01F /* gemma-2-2b-it-Q4_K_M.gguf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "gemma-2-2b-it-Q4_K_M.gguf"; sourceTree = "<group>"; };
 		BB15241668D1DE839F9A40A0 /* AIBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIBackend.swift; sourceTree = "<group>"; };
+		BB6E256B2FB8D09D009A2E94 /* qwen3.5-peptide-f16.gguf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "qwen3.5-peptide-f16.gguf"; sourceTree = "<group>"; };
 		BC1111111111111111111111 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
 		BE1580A9992234C6EABF5456 /* AIOrchestrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIOrchestrator.swift; sourceTree = "<group>"; };
 		BFDA57249BEBDDC00E2BB964 /* ModelIntegrityValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelIntegrityValidator.swift; sourceTree = "<group>"; };
@@ -226,6 +228,7 @@
 		F27212AEC5264B54C6B42FDC /* WeeklyCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyCalendarView.swift; sourceTree = "<group>"; };
 		F3C58F9E3EBDA19424BE2AD3 /* CircularProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularProgressView.swift; sourceTree = "<group>"; };
 		F94A90DAA01C8132A7477CEF /* AIResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIResponse.swift; sourceTree = "<group>"; };
+		FC49A805DF2E310B29D4552F /* SwiftLlama */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = SwiftLlama; path = SwiftLlama; sourceTree = "<group>"; };
 		FDAE97549709945854E627CB /* DailyHealthSummaryCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DailyHealthSummaryCard.swift; path = Home/DailyHealthSummaryCard.swift; sourceTree = "<group>"; };
 		FE32A8427FABA7FFF16A77BA /* HealthAuthorizationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HealthAuthorizationService.swift; sourceTree = "<group>"; };
 		FT1111111111111111111111 /* FastingTrackerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FastingTrackerView.swift; sourceTree = "<group>"; };
@@ -243,7 +246,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				40D93A43AB689FB8977B4843 /* SwiftLlama in Frameworks */,
+				CE4841DA53EF97F52BF08EA6 /* SwiftLlama in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -353,6 +356,8 @@
 				0F485BB566342B8B15E558FC /* Products */,
 				D4B97C7E0E4E4D1877E7743C /* HealthApp */,
 				BB123B102FB635F700F9E01F /* gemma-2-2b-it-Q4_K_M.gguf */,
+				BB6E256B2FB8D09D009A2E94 /* qwen3.5-peptide-f16.gguf */,
+				F3B1D18450388ABD1C6DFE34 /* Packages */,
 			);
 			sourceTree = "<group>";
 		};
@@ -636,6 +641,14 @@
 			path = Retrieval;
 			sourceTree = "<group>";
 		};
+		F3B1D18450388ABD1C6DFE34 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				FC49A805DF2E310B29D4552F /* SwiftLlama */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
 		F44EF5064F66ABF588531F63 /* Progress */ = {
 			isa = PBXGroup;
 			children = (
@@ -732,7 +745,7 @@
 			);
 			mainGroup = 4F2879832B19A4002ABE0F27;
 			packageReferences = (
-				1101BD046E51D9DE7609F0D5 /* XCRemoteSwiftPackageReference "SwiftLlama" */,
+				12598D6ED156D7C2A872F320 /* XCLocalSwiftPackageReference "LocalSwiftPackageReference" */,
 			);
 			productRefGroup = 0F485BB566342B8B15E558FC /* Products */;
 			projectDirPath = "";
@@ -1060,21 +1073,17 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		1101BD046E51D9DE7609F0D5 /* XCRemoteSwiftPackageReference "SwiftLlama" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/ShenghaiWang/SwiftLlama.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.1.0;
-			};
+/* Begin XCLocalSwiftPackageReference section */
+		12598D6ED156D7C2A872F320 /* XCLocalSwiftPackageReference "LocalSwiftPackageReference" */ = {
+			isa = XCLocalSwiftPackageReference;
+			path = SwiftLlama;
 		};
-/* End XCRemoteSwiftPackageReference section */
+/* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		2A5F7F797617BF85B4D4AB0D /* SwiftLlama */ = {
+		B8D97AA78AC2D3608989389C /* SwiftLlama */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 1101BD046E51D9DE7609F0D5 /* XCRemoteSwiftPackageReference "SwiftLlama" */;
+			package = 12598D6ED156D7C2A872F320 /* XCLocalSwiftPackageReference "LocalSwiftPackageReference" */;
 			productName = SwiftLlama;
 		};
 /* End XCSwiftPackageProductDependency section */
