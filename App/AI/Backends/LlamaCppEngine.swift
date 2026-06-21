@@ -49,7 +49,9 @@ final class LlamaCppEngine {
     // MARK: - Inference
     
     func generate(
-        prompt: String,
+        userPrompt: String,
+        systemPrompt: String = "",
+        promptType: Prompt.`Type` = .gemma,
         maxTokens: Int = 128,
         temperature: Double = 0.7,
         topP: Double = 0.9,
@@ -62,7 +64,7 @@ final class LlamaCppEngine {
         
         if mockMode {
             try await Task.sleep(nanoseconds: 500_000_000)
-            let mock = await generateMockResponse(for: prompt, maxTokens: maxTokens)
+            let mock = await generateMockResponse(for: userPrompt, promptType: promptType, maxTokens: maxTokens)
             for char in mock {
                 onToken?(String(char))
                 try await Task.sleep(nanoseconds: 10_000_000)
@@ -74,11 +76,8 @@ final class LlamaCppEngine {
             return "Error: Llama instance not created"
         }
         
-        // We pass the prompt directly as the userMessage and use an empty system prompt.
-        // SwiftLlama will format it, but Gemma's format is simple enough.
-        // To avoid double-formatting, we use .gemma type but since the caller might have already formatted it,
-        // it's fine for now as long as it gets into the engine.
-        let llamaPrompt = Prompt(type: .gemma, systemPrompt: "", userMessage: prompt)
+        // We pass the userPrompt and systemPrompt directly to SwiftLlama's Prompt.
+        let llamaPrompt = Prompt(type: promptType, systemPrompt: systemPrompt, userMessage: userPrompt)
         
         var fullText = ""
         do {
@@ -95,7 +94,9 @@ final class LlamaCppEngine {
 
     /// Stream tokens one by one
     func stream(
-        prompt: String,
+        userPrompt: String,
+        systemPrompt: String = "",
+        promptType: Prompt.`Type` = .gemma,
         maxTokens: Int = 128,
         temperature: Double = 0.7,
         topP: Double = 0.9,
@@ -105,7 +106,9 @@ final class LlamaCppEngine {
             Task {
                 do {
                     _ = try await self.generate(
-                        prompt: prompt,
+                        userPrompt: userPrompt,
+                        systemPrompt: systemPrompt,
+                        promptType: promptType,
                         maxTokens: maxTokens,
                         temperature: temperature,
                         topP: topP,
@@ -128,12 +131,24 @@ final class LlamaCppEngine {
         return text.count / 4
     }
     
-    private func generateMockResponse(for prompt: String, maxTokens: Int) async -> String {
+    private func generateMockResponse(for prompt: String, promptType: Prompt.`Type`, maxTokens: Int) async -> String {
         let lowered = prompt.lowercased()
-        if lowered.contains("food") || lowered.contains("meal") {
-            return "{\"food_name\": \"Gemma Salad\", \"estimated_calories\": 150, \"protein_g\": 5.0, \"carbs_g\": 10.0, \"fat_g\": 8.0}"
+        let isFoodSearch = lowered.contains("food") || lowered.contains("meal")
+        
+        let modelName: String
+        switch promptType {
+        case .gemma:
+            modelName = "Gemma 2 2B"
+        case .chatML:
+            modelName = "Qwen 3.5 (Peptide)"
+        default:
+            modelName = "Local Llama"
         }
-        return "This is a real on-device response from the Gemma engine. How can I help with your health goals today?"
+        
+        if isFoodSearch {
+            return "{\"food_name\": \"\(modelName) Salad\", \"estimated_calories\": 150, \"protein_g\": 5.0, \"carbs_g\": 10.0, \"fat_g\": 8.0}"
+        }
+        return "This is a real on-device response from the \(modelName) engine. How can I help with your health goals today?"
     }
 
     func cleanup() {

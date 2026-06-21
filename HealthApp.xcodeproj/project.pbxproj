@@ -49,7 +49,7 @@
 		8B26DDA8ECD3543511F8E0DD /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE9C8F3791FEE14ED7136594 /* CameraView.swift */; };
 		8E353C9A6B58A85C2844BA17 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 523A181E8564A4C52D75ED76 /* NotificationManager.swift */; };
 		95838D65AA9D76D121886D72 /* AIChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C214C2CAC8B71F134EC3982F /* AIChatViewModel.swift */; };
-		97FFDB5925D6BE638F37D04F /* GemmaLocalBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = B27C1F9734FAFA7E969FE0F9 /* GemmaLocalBackend.swift */; };
+		97FFDB5925D6BE638F37D04F /* LocalLlamaBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = B27C1F9734FAFA7E969FE0F9 /* LocalLlamaBackend.swift */; };
 		994D179B72EA0B5652BD1E53 /* CircularProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C58F9E3EBDA19424BE2AD3 /* CircularProgressView.swift */; };
 		9B8D8A66D20B889754FE6A31 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37711F1C15602A12C040312 /* ThemeManager.swift */; };
 		9E3B6DE3EBC79FB7853B8111 /* HealthReportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB85A189364556F0F3BE6AC /* HealthReportViewModel.swift */; };
@@ -185,7 +185,7 @@
 		AE7D5A6F40FB05FFF36540BD /* HealthAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthAppApp.swift; sourceTree = "<group>"; };
 		B1AE492DAA2337ECDD93AE20 /* GroundedAnswerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroundedAnswerService.swift; sourceTree = "<group>"; };
 		B1BD8B88682EB2CE3E9969A5 /* HealthInsightsService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HealthInsightsService.swift; path = Health/HealthInsightsService.swift; sourceTree = "<group>"; };
-		B27C1F9734FAFA7E969FE0F9 /* GemmaLocalBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaLocalBackend.swift; sourceTree = "<group>"; };
+		B27C1F9734FAFA7E969FE0F9 /* LocalLlamaBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LocalLlamaBackend.swift; path = LocalLlamaBackend.swift; sourceTree = "<group>"; };
 		B5F6B8336FEC0A7B62DF3865 /* MedicalPassport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MedicalPassport.swift; sourceTree = "<group>"; };
 		B7678CD4482FC52BAF2B001C /* FoodLoggingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodLoggingSheet.swift; sourceTree = "<group>"; };
 		BB123B102FB635F700F9E01F /* gemma-2-2b-it-Q4_K_M.gguf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "gemma-2-2b-it-Q4_K_M.gguf"; sourceTree = "<group>"; };
@@ -308,7 +308,7 @@
 			children = (
 				2BE64E117D9CC2CA55D381C1 /* AppleFoundationBackend.swift */,
 				52C25A45732EB4CF9D110DCF /* GeminiService.swift */,
-				B27C1F9734FAFA7E969FE0F9 /* GemmaLocalBackend.swift */,
+				B27C1F9734FAFA7E969FE0F9 /* LocalLlamaBackend.swift */,
 				MG12345678901234567890AB /* MedGemmaBackend.swift */,
 				EA6060DF97BCC9276983843B /* LlamaCppEngine.swift */,
 			);
@@ -762,6 +762,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BB123B112FB635FC00F9E01F /* gemma-2-2b-it-Q4_K_M.gguf in Resources */,
+				BB6E256C2FB8D09D009A2E94 /* qwen3.5-peptide-f16.gguf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -774,7 +775,7 @@
 			files = (
 				2B60B1E639D399E8B11888C1 /* AppleFoundationBackend.swift in Sources */,
 				48709E06B6B14BDFD8DC8C91 /* GeminiService.swift in Sources */,
-				97FFDB5925D6BE638F37D04F /* GemmaLocalBackend.swift in Sources */,
+				97FFDB5925D6BE638F37D04F /* LocalLlamaBackend.swift in Sources */,
 				MG22345678901234567890AB /* MedGemmaBackend.swift in Sources */,
 				C6313335FF283BA91636749C /* AIBackend.swift in Sources */,
 				FA0657C670F672396CCDFBBE /* AIOrchestrator.swift in Sources */,

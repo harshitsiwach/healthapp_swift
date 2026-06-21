@@ -28,7 +28,17 @@ struct ModelManagementView: View {
                             description: "Fully private, high-performance local AI. Works offline.",
                             icon: "cpu.fill",
                             color: colors.neonPurple,
-                            isReady: store.installState == .ready
+                            isReady: true // Always ready/selectable (falls back to mock mode if not present)
+                        )
+                        
+                        // Qwen 3.5 (Local)
+                        engineRow(
+                            id: .qwenLocal,
+                            title: "Qwen 3.5 (Local)",
+                            description: "Incredibly fast and lightweight 0.8B local AI. Optimized for speed.",
+                            icon: "gauge.with.needle.fill",
+                            color: colors.neonBlue,
+                            isReady: true // Always ready/selectable (falls back to mock mode if not present)
                         )
                         
                         // Apple Intelligence
@@ -47,6 +57,24 @@ struct ModelManagementView: View {
                     Spacer(minLength: 50)
                 }
                 .padding(20)
+            }
+            
+            // Toast notification overlay
+            if let toast = orchestrator.toastMessage {
+                VStack {
+                    Text(toast)
+                        .font(.system(.subheadline, design: .rounded))
+                        .fontWeight(.bold)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(Color.black.opacity(0.85), in: Capsule())
+                        .shadow(radius: 5)
+                        .padding(.top, 12)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                    Spacer()
+                }
+                .animation(.spring(), value: toast)
             }
         }
         .navigationTitle("AI Engine")

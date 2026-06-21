@@ -105,6 +105,24 @@ struct AIChatView: View {
                         }
                     }
                 }
+                
+                // Floating toast overlay
+                if let toast = AIOrchestrator.shared.toastMessage {
+                    VStack {
+                        Text(toast)
+                            .font(.system(.subheadline, design: .rounded))
+                            .fontWeight(.bold)
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 10)
+                            .background(Color.black.opacity(0.85), in: Capsule())
+                            .shadow(radius: 5)
+                            .padding(.top, 12)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                        Spacer()
+                    }
+                    .animation(.spring(), value: toast)
+                }
             }
             .navigationTitle("AI Assistant")
             .navigationBarTitleDisplayMode(.inline)
@@ -112,6 +130,7 @@ struct AIChatView: View {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Picker("Model", selection: $viewModel.selectedBackend) {
                         Text("Gemma (Local)").tag(AIBackendID.gemmaLocal)
+                        Text("Qwen (Local)").tag(AIBackendID.qwenLocal)
                         Text("Apple (Local)").tag(AIBackendID.appleFoundation)
                     }
                     .pickerStyle(.menu)

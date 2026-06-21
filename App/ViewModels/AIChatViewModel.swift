@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import Combine
 
 // MARK: - Chat Message Model
 struct ChatMessage: Identifiable, Equatable {
@@ -25,22 +26,38 @@ final class AIChatViewModel: ObservableObject {
     @Published var isGenerating: Bool = false
     @Published var selectedBackend: AIBackendID = .gemmaLocal {
         didSet {
-            orchestrator.activeBackendOverride = selectedBackend
+            if orchestrator.activeBackendOverride != selectedBackend {
+                orchestrator.activeBackendOverride = selectedBackend
+            }
         }
     }
     
     private let orchestrator = AIOrchestrator.shared
     private var activeStreamTask: Task<Void, Never>?
+    private var cancellables = Set<AnyCancellable>()
     
     init() {
+        // Set initial selection based on existing override (which loads from UserDefaults)
+        self.selectedBackend = orchestrator.activeBackendOverride ?? .gemmaLocal
+        
         // Add a welcome message
         messages.append(ChatMessage(
             text: "Hi! I'm your health AI. I'm running directly on your device when possible. How can I help you with your meals or nutrition today?",
             isUser: false,
             backendName: "System"
         ))
-        // Set initial override based on the published state
-        self.orchestrator.activeBackendOverride = self.selectedBackend
+        
+        // Listen to activeBackendOverride changes from orchestrator
+        orchestrator.$activeBackendOverride
+            .compactMap { $0 }
+            .receive(on: RunLoop.main)
+            .sink { [weak self] newBackend in
+                guard let self = self else { return }
+                if self.selectedBackend != newBackend {
+                    self.selectedBackend = newBackend
+                }
+            }
+            .store(in: &cancellables)
     }
     
     func sendMessage() {

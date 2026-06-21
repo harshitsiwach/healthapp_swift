@@ -1,20 +1,28 @@
 import Foundation
+import SwiftLlama
 
-// MARK: - Gemma Local Backend (Real Inference)
+// MARK: - Local Llama Backend (Generic Backend for LlamaCppEngine Models)
 
 @MainActor
-final class GemmaLocalBackend: AIBackend {
-    let id: String = "gemma_local"
-    let displayName: String = "Gemma 4 (On-Device)"
+final class LocalLlamaBackend: AIBackend {
+    let id: String
+    let displayName: String
     let supportsVision: Bool = false
     let supportsToolCalling: Bool = false
-    let maxContextWindow: Int? = 8192
+    let maxContextWindow: Int?
     
+    private let manifest: ModelManifest
+    private let promptType: Prompt.`Type`
     private let modelStore: ModelStore
     private let engine = LlamaCppEngine()
     private var isReady: Bool = false
     
-    init(modelStore: ModelStore? = nil) {
+    init(id: String, displayName: String, manifest: ModelManifest, promptType: Prompt.`Type`, modelStore: ModelStore? = nil) {
+        self.id = id
+        self.displayName = displayName
+        self.manifest = manifest
+        self.promptType = promptType
+        self.maxContextWindow = manifest.contextWindow
         self.modelStore = modelStore ?? ModelStore()
     }
     
@@ -22,9 +30,7 @@ final class GemmaLocalBackend: AIBackend {
     
     func prepare() async throws {
         // If a real model is installed, load it
-        if let manifest = modelStore.installedManifest,
-           manifest.id.contains("gemma"),
-           let modelPath = manifest.localPath {
+        if let modelPath = manifest.localPath {
             let validator = ModelIntegrityValidator()
             let isValid = await validator.validate(manifest: manifest)
             guard isValid else { throw AIError.modelChecksumFailed }
@@ -44,7 +50,7 @@ final class GemmaLocalBackend: AIBackend {
     func warmup() async {
         guard isReady else { return }
         // Run a short warmup inference
-        _ = try? await engine.generate(prompt: "Hello", maxTokens: 5, temperature: 0.1)
+        _ = try? await engine.generate(userPrompt: "Hello", systemPrompt: "", promptType: promptType, maxTokens: 5, temperature: 0.1)
     }
     
     func generate(_ request: AIRequest) async throws -> AIResponse {
@@ -54,12 +60,11 @@ final class GemmaLocalBackend: AIBackend {
         
         let startTime = Date()
         
-        // Build the prompt with system context
-        let prompt = buildPrompt(for: request)
-        
-        // Generate response
+        // Generate response using separate system and user prompts
         let responseText = try await engine.generate(
-            prompt: prompt,
+            userPrompt: request.userPrompt,
+            systemPrompt: request.systemPrompt ?? "",
+            promptType: promptType,
             maxTokens: request.generationConfig.maxOutputTokens,
             temperature: request.generationConfig.temperature,
             topP: request.generationConfig.topP
@@ -67,17 +72,19 @@ final class GemmaLocalBackend: AIBackend {
         
         let latency = Date().timeIntervalSince(startTime) * 1000
         
+        let backendIDEnum: AIBackendID = id == "qwen_local" ? .qwenLocal : .gemmaLocal
+        
         return AIResponse(
             text: responseText,
             attribution: AIBackendAttribution(
-                backendID: .gemmaLocal,
-                modelVersion: "gemma-4-2b-q4",
+                backendID: backendIDEnum,
+                modelVersion: manifest.id,
                 isOnDevice: true
             ),
             metadata: AIResponseMetadata(
                 timeToFirstTokenMs: latency * 0.3,
                 totalLatencyMs: latency,
-                tokensIn: engine.tokenCount(for: prompt),
+                tokensIn: engine.tokenCount(for: request.userPrompt),
                 tokensOut: engine.tokenCount(for: responseText),
                 wasCancelled: false,
                 failureReason: nil
@@ -93,13 +100,14 @@ final class GemmaLocalBackend: AIBackend {
                     return
                 }
                 
-                let prompt = self.buildPrompt(for: request)
                 let startTime = Date()
                 var tokenIndex = 0
                 
                 do {
                     let stream = self.engine.stream(
-                        prompt: prompt,
+                        userPrompt: request.userPrompt,
+                        systemPrompt: request.systemPrompt ?? "",
+                        promptType: self.promptType,
                         maxTokens: request.generationConfig.maxOutputTokens,
                         temperature: request.generationConfig.temperature,
                         topP: request.generationConfig.topP
@@ -133,7 +141,6 @@ final class GemmaLocalBackend: AIBackend {
     
     func cancelCurrentGeneration() {
         // llama.cpp cancellation would go here
-        // llama_backend_abort(context)
     }
     
     func healthCheck() async -> AIBackendHealth {
@@ -141,41 +148,15 @@ final class GemmaLocalBackend: AIBackend {
             return .healthy
         }
         
-        // No real model but we can run in mock mode
-        if modelStore.installedManifest == nil {
+        if manifest.localPath == nil {
             return .degraded(reason: "Running in demo mode (no model installed)")
         }
         
-        return .degraded(reason: "Gemma model installed but not initialized")
+        return .degraded(reason: "\(displayName) model installed but not initialized")
     }
     
     func unloadModel() {
         engine.cleanup()
         isReady = false
-    }
-    
-    // MARK: - Prompt Building
-    
-    private func buildPrompt(for request: AIRequest) -> String {
-        var prompt = ""
-        
-        // Add system prompt if provided
-        if let systemPrompt = request.systemPrompt {
-            prompt += "<start_of_turn>system\n\(systemPrompt)<end_of_turn>\n"
-        }
-        
-        // Add retrieved context if any
-        if !request.retrievedContext.isEmpty {
-            let contextText = request.retrievedContext.map { $0.text }.joined(separator: "\n")
-            prompt += "<start_of_turn>context\n\(contextText)<end_of_turn>\n"
-        }
-        
-        // Add user message
-        prompt += "<start_of_turn>user\n\(request.userPrompt)<end_of_turn>\n"
-        
-        // Start model response
-        prompt += "<start_of_turn>model\n"
-        
-        return prompt
     }
 }

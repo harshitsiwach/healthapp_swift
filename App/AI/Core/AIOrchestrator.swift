@@ -16,22 +16,59 @@ final class AIOrchestrator: ObservableObject, AIOrchestrating {
     static let shared = AIOrchestrator()
     
     private let storage = UserDefaults.standard
-    @Published var activeBackendOverride: AIBackendID? = nil
+    @Published var activeBackendOverride: AIBackendID? = nil {
+        didSet {
+            if let override = activeBackendOverride {
+                let name: String
+                switch override {
+                case .appleFoundation: name = "Apple Intelligence"
+                case .gemmaLocal: name = "Gemma 2 2B"
+                case .qwenLocal: name = "Qwen 3.5 (Peptide)"
+                }
+                toastMessage = "Switched to \(name)"
+                
+                // Persist the selection
+                UserDefaults.standard.set(override.rawValue, forKey: "selectedAIBackend")
+                
+                // Clear toast after 2 seconds
+                Task {
+                    try? await Task.sleep(nanoseconds: 2_000_000_000)
+                    if self.toastMessage == "Switched to \(name)" {
+                        self.toastMessage = nil
+                    }
+                }
+            }
+        }
+    }
     @Published var isGenerating: Bool = false
+    @Published var toastMessage: String? = nil
         
     private let appleBackend: AppleFoundationBackend
-    private let gemmaBackend: GemmaLocalBackend
+    private let gemmaBackend: LocalLlamaBackend
+    private let qwenBackend: LocalLlamaBackend
     private let safetyFilter: HealthSafetyFilter
     private let telemetry: AITelemetry
     
     init(
         appleBackend: AppleFoundationBackend? = nil,
-        gemmaBackend: GemmaLocalBackend? = nil,
+        gemmaBackend: LocalLlamaBackend? = nil,
+        qwenBackend: LocalLlamaBackend? = nil,
         safetyFilter: HealthSafetyFilter? = nil,
         telemetry: AITelemetry? = nil
     ) {
         self.appleBackend = appleBackend ?? AppleFoundationBackend()
-        self.gemmaBackend = gemmaBackend ?? GemmaLocalBackend()
+        self.gemmaBackend = gemmaBackend ?? LocalLlamaBackend(
+            id: "gemma_local",
+            displayName: "Gemma 2 2B",
+            manifest: ModelManifest.gemma2_default,
+            promptType: .gemma
+        )
+        self.qwenBackend = qwenBackend ?? LocalLlamaBackend(
+            id: "qwen_local",
+            displayName: "Qwen 3.5 (Peptide)",
+            manifest: ModelManifest.qwen_peptide,
+            promptType: .chatML
+        )
         self.safetyFilter = safetyFilter ?? HealthSafetyFilter()
         self.telemetry = telemetry ?? AITelemetry()
         
@@ -58,6 +95,11 @@ final class AIOrchestrator: ObservableObject, AIOrchestrating {
                     try? await gemmaBackend.prepare()
                 }
                 return gemmaBackend
+            case .qwenLocal:
+                if case .degraded = await qwenBackend.healthCheck() {
+                    try? await qwenBackend.prepare()
+                }
+                return qwenBackend
             }
         }
         
@@ -73,7 +115,19 @@ final class AIOrchestrator: ObservableObject, AIOrchestrating {
             break
         }
         
-        // Priority 2: Apple Foundation fallback
+        // Priority 2: Qwen local fallback
+        let qwenHealth = await qwenBackend.healthCheck()
+        switch qwenHealth {
+        case .healthy:
+            return qwenBackend
+        case .degraded:
+            try? await qwenBackend.prepare()
+            return qwenBackend
+        default:
+            break
+        }
+        
+        // Priority 3: Apple Foundation fallback
         let appleHealth = await appleBackend.healthCheck()
         switch appleHealth {
         case .healthy:

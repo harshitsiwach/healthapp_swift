@@ -39,6 +39,7 @@ struct AITokenEvent: Sendable {
 enum AIBackendID: String, Codable {
     case appleFoundation = "apple_foundation"
     case gemmaLocal = "gemma_local"
+    case qwenLocal = "qwen_local"
 }
 
 // MARK: - Backend Attribution

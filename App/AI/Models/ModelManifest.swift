@@ -24,12 +24,27 @@ struct ModelManifest: Codable, Identifiable {
             return bundlePath
         }
         
-        // 2. Check for downloaded model in Application Support
-        let docs = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-        let downloadedPath = docs?.appendingPathComponent("Models/\(id)/model.bin")
+        // 2. Check for sideloaded model in Documents directory (Priority 2 - Finder File Sharing / Files app)
+        let docsDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+        let sideloadedPath = docsDir?.appendingPathComponent("\(id).gguf")
+        if let path = sideloadedPath, FileManager.default.fileExists(atPath: path.path) {
+            return path
+        }
+        
+        // 3. Check for downloaded model in Application Support (Priority 3)
+        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+        let downloadedPath = appSupport?.appendingPathComponent("Models/\(id)/model.bin")
         if let path = downloadedPath, FileManager.default.fileExists(atPath: path.path) {
             return path
         }
+        
+        // 4. For Simulator / Developer environment: read directly from local Mac workspace (Priority 4)
+        #if targetEnvironment(simulator)
+        let workspacePath = "/Users/militantnoob/Documents/PROJECTS/healthapp_swift/\(id).gguf"
+        if FileManager.default.fileExists(atPath: workspacePath) {
+            return URL(fileURLWithPath: workspacePath)
+        }
+        #endif
         
         return nil
     }
@@ -76,7 +91,23 @@ struct ModelManifest: Codable, Identifiable {
         license: "Gemma"
     )
     
-    static let allRecommended: [ModelManifest] = [gemma2_default]
+    static let qwen_peptide = ModelManifest(
+        id: "qwen3.5-peptide-f16",
+        displayName: "Qwen 3.5 (Peptide)",
+        runtime: "llama_cpp",
+        version: "1.0.0",
+        quantization: "f16",
+        fileSizeBytes: 1_520_000_000,
+        checksumSHA256: "",
+        supportsVision: false,
+        supportsToolCalling: false,
+        contextWindow: 4096,
+        minIOSVersion: "18.0",
+        downloadURL: "",
+        license: "Qwen"
+    )
+    
+    static let allRecommended: [ModelManifest] = [gemma2_default, qwen_peptide]
 
     
 
